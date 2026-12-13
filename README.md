@@ -6,15 +6,16 @@
 
 > Sound in, org out.
 
-sonorg is a self-hosted application that converts YouTube videos and local audio files into structured org-mode notes.
+An experimental end-to-end AI application for converting audio and YouTube videos into structured org-mode notes.
 
 It uses existing captions when available, falls back to local Whisper transcription, and generates notes using the Gemini API.
 
 ## Project Scope
 
-sonorg is a reference implementation of the `ml-service` [Nix flake template](https://github.com/nettzsu/nix-ml-templates).
-It demonstrates the integration of local model inference, external AI APIs, a Python backend,
-and a lightweight web interface within a reproducible development environment.
+sonorg serves as a playground for ML inference, API design, and reproducible deployment with Nix.
+
+It is also a reference implementation of the `ml-service` [Nix flake template](https://github.com/nettzsu/nix-ml-templates),
+integrating local model inference, external AI APIs, a Python backend, and a lightweight web interface.
 
 ## Run with Nix
 
