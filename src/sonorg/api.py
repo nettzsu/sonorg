@@ -4,10 +4,10 @@ import threading
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, PlainTextResponse
 
-from .env import load_env
+from .env import key_is_set, load_env, save_api_key
 from .org import clock
 from .page import PAGE
 from .pipeline import from_file, from_url
@@ -88,6 +88,37 @@ def index() -> str:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+_LOOPBACK = {"127.0.0.1", "::1"}
+
+
+def _require_local(request: Request) -> None:
+    host = request.client.host if request.client else ""
+    if host not in _LOOPBACK:
+        raise HTTPException(403, "The key can only be saved from this machine.")
+
+
+@app.get("/key")
+def read_key(request: Request) -> dict[str, bool]:
+    _require_local(request)
+    return {"set": key_is_set()}
+
+
+@app.post("/key")
+def write_key(request: Request, key: str = Form()) -> dict[str, bool]:
+    _require_local(request)
+    origin = f"{request.url.scheme}://{request.url.netloc}"
+    local_host = request.url.hostname in _LOOPBACK | {"localhost"}
+    if not local_host or request.headers.getlist("origin") != [origin]:
+        raise HTTPException(403, "Save the key from the local sonorg page.")
+    try:
+        save_api_key(key)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except OSError as exc:
+        raise HTTPException(500, "Could not save the key.") from exc
+    return {"set": True}
 
 
 @app.post("/job")
