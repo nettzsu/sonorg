@@ -48,7 +48,9 @@ The Python dependencies include yt-dlp and its Deno runtime.
 
 ## Run with Docker
 
-Install Docker, copy `.env.example` to `.env`, and add your `GEMINI_API_KEY`. Build and start the app:
+Copy `.env.example` to `.env` and set `GEMINI_API_KEY`. The key dialog only accepts
+local connections, so pass the key to the container at runtime with `--env-file`.
+The build uses `uv.lock` and excludes `.env` from the build context.
 
 ```bash
 docker build -t sonorg .
