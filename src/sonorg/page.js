@@ -133,7 +133,6 @@ function show(job) {
     job.title || "Generated notes";
   org.textContent = job.org || "";
   download.href = "/job/" + job.id + "/note.org";
-  download.download = "sonorg.org";
   notes.replaceChildren();
   const title = document.createElement("h2");
   title.textContent = job.title || "Notes";

@@ -157,5 +157,5 @@ def download(job_id: str) -> PlainTextResponse:
     return PlainTextResponse(
         text,
         media_type="text/plain; charset=utf-8",
-        headers={"Content-Disposition": 'attachment; filename="sonorg.org"'},
+        headers={"Content-Disposition": 'attachment; filename="note.org"'},
     )
