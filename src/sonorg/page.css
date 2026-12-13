@@ -121,13 +121,38 @@ label {
   display: block;
   margin-bottom: 6px;
 }
-input[type="url"] {
+input[type="url"],
+.key-row input {
   width: 100%;
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 5px;
   background: var(--bg);
   color: var(--text);
+}
+.key-row {
+  display: flex;
+  gap: 8px;
+}
+.key-row input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.save-key {
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--bg);
+  border: 0;
+  border-radius: 5px;
+  font-weight: 600;
+}
+#key-status {
+  min-height: 1.4em;
+  margin: 8px 0 16px;
+}
+#key-status.error {
+  color: #e59a75;
 }
 .dropzone {
   position: relative;

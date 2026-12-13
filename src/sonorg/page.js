@@ -216,3 +216,54 @@ form.addEventListener("submit", async (event) => {
     submit.disabled = false;
   }
 });
+
+const keyForm = document.querySelector("#key-form");
+const keyStatus = document.querySelector("#key-status");
+const keyInput = document.querySelector("#api-key");
+
+function showKeyStatus(text, failed) {
+  keyStatus.textContent = text;
+  keyStatus.classList.toggle("error", Boolean(failed));
+}
+
+async function refreshKey() {
+  try {
+    const response = await fetch("/key");
+    const body = await response.json();
+    if (!response.ok) {
+      showKeyStatus(body.detail || "Could not check the key.", true);
+      return;
+    }
+    showKeyStatus(
+      body.set
+        ? "Key saved on this machine. Paste another to replace it."
+        : "No key yet. Paste one from Google AI Studio.",
+    );
+  } catch {
+    showKeyStatus("Could not check the key.", true);
+  }
+}
+
+keyForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = keyForm.querySelector("button");
+  button.disabled = true;
+  try {
+    const response = await fetch("/key", {
+      method: "POST",
+      body: new FormData(keyForm),
+    });
+    const body = await response.json();
+    if (!response.ok) {
+      showKeyStatus(body.detail || "Could not save the key.", true);
+      return;
+    }
+    keyInput.value = "";
+    showKeyStatus("Key saved on this machine.");
+  } catch {
+    showKeyStatus("Could not reach sonorg.", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+refreshKey();

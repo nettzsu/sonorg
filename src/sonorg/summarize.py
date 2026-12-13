@@ -143,7 +143,7 @@ def summarize(segments: list[Segment]) -> Summary:
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
         raise NotesError(
-            "Set GEMINI_API_KEY to write the notes. "
+            "Paste a Gemini API key on the page, or set GEMINI_API_KEY. "
             "Create it in Google AI Studio and leave billing off. "
             "The raw subtitles are not the file."
         )
