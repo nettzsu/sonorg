@@ -217,9 +217,13 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+const keyDialog = document.querySelector("#key-dialog");
+const openKey = document.querySelector("#open-key");
 const keyForm = document.querySelector("#key-form");
-const keyStatus = document.querySelector("#key-status");
 const keyInput = document.querySelector("#api-key");
+const cancelKey = document.querySelector("#cancel-key");
+const saveKey = keyForm.querySelector(".save-key");
+const keyStatus = document.querySelector("#key-status");
 
 function showKeyStatus(text, failed) {
   keyStatus.textContent = text;
@@ -229,6 +233,11 @@ function showKeyStatus(text, failed) {
 async function refreshKey() {
   try {
     const response = await fetch("/key");
+    if (response.status === 403) {
+      openKey.hidden = true;
+      keyDialog.close();
+      return;
+    }
     const body = await response.json();
     if (!response.ok) {
       showKeyStatus(body.detail || "Could not check the key.", true);
@@ -236,7 +245,7 @@ async function refreshKey() {
     }
     showKeyStatus(
       body.set
-        ? "Key saved on this machine. Paste another to replace it."
+        ? "A key is configured. Paste another to replace it."
         : "No key yet. Paste one from Google AI Studio.",
     );
   } catch {
@@ -244,10 +253,21 @@ async function refreshKey() {
   }
 }
 
+openKey.addEventListener("click", () => keyDialog.showModal());
+cancelKey.addEventListener("click", () => keyDialog.close());
+keyDialog.addEventListener("cancel", (event) => {
+  if (saveKey.disabled) event.preventDefault();
+});
+keyDialog.addEventListener("close", () => {
+  keyForm.reset();
+  if (keyStatus.classList.contains("error")) refreshKey();
+});
+
 keyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = keyForm.querySelector("button");
-  button.disabled = true;
+  saveKey.disabled = true;
+  cancelKey.disabled = true;
+  keyInput.readOnly = true;
   try {
     const response = await fetch("/key", {
       method: "POST",
@@ -258,12 +278,14 @@ keyForm.addEventListener("submit", async (event) => {
       showKeyStatus(body.detail || "Could not save the key.", true);
       return;
     }
-    keyInput.value = "";
-    showKeyStatus("Key saved on this machine.");
+    showKeyStatus("Key saved on this machine. Paste another to replace it.");
+    keyDialog.close();
   } catch {
     showKeyStatus("Could not reach sonorg.", true);
   } finally {
-    button.disabled = false;
+    saveKey.disabled = false;
+    cancelKey.disabled = false;
+    keyInput.readOnly = false;
   }
 });
 refreshKey();

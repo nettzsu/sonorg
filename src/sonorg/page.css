@@ -63,7 +63,34 @@ header {
   line-height: 1;
 }
 .intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
   margin: 32px 0 24px;
+}
+.intro p {
+  grid-column: 1 / -1;
+  margin: 4px 0;
+}
+#open-key,
+#cancel-key {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px 12px;
+}
+#open-key:hover,
+#cancel-key:hover {
+  border-color: var(--accent);
+}
+#key-dialog {
+  width: min(400px, 90vw);
+  color: var(--text);
+}
+#key-dialog::backdrop {
+  background: #0009;
 }
 h1 {
   font-size: 28px;
@@ -83,9 +110,6 @@ footer,
 #preview-sub {
   color: var(--muted);
   font-size: 13px;
-}
-.intro p {
-  margin: 4px 0;
 }
 main {
   display: grid;
@@ -122,7 +146,7 @@ label {
   margin-bottom: 6px;
 }
 input[type="url"],
-.key-row input {
+#api-key {
   width: 100%;
   padding: 10px;
   border: 1px solid var(--border);
@@ -130,17 +154,13 @@ input[type="url"],
   background: var(--bg);
   color: var(--text);
 }
-.key-row {
+.key-actions {
   display: flex;
+  justify-content: flex-end;
   gap: 8px;
 }
-.key-row input {
-  flex: 1;
-  min-width: 0;
-  width: auto;
-}
 .save-key {
-  padding: 10px 16px;
+  padding: 7px 16px;
   background: var(--accent);
   color: var(--bg);
   border: 0;
@@ -297,6 +317,9 @@ footer {
   }
 }
 @media (max-width: 560px) {
+  h1 {
+    font-size: clamp(18px, 5.6vw, 28px);
+  }
   .shell {
     padding: 0 16px;
   }

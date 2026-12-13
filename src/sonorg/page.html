@@ -24,27 +24,33 @@
       </header>
       <section class="intro">
         <h1>Sound in, org out.</h1>
+        <button id="open-key" type="button" aria-haspopup="dialog">API key</button>
         <p class="muted">
           Turn YouTube videos and local recordings into org-mode notes.
         </p>
       </section>
+      <dialog id="key-dialog" class="card" aria-labelledby="key-label">
+        <form id="key-form" method="post" action="/key">
+          <label id="key-label" for="api-key">Gemini API key</label>
+          <input
+            id="api-key"
+            type="password"
+            name="key"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Paste a key from AI Studio"
+            required
+            autofocus />
+          <p id="key-status" class="muted" role="status"></p>
+          <div class="key-actions">
+            <button id="cancel-key" type="button">Cancel</button>
+            <button class="save-key" type="submit">Save</button>
+          </div>
+        </form>
+      </dialog>
       <main>
         <section class="card">
           <h2>Source</h2>
-          <form id="key-form" method="post" action="/key">
-            <label for="api-key">Gemini API key</label>
-            <div class="key-row">
-              <input
-                id="api-key"
-                type="password"
-                name="key"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="Paste a key from AI Studio" />
-              <button class="save-key" type="submit">Save</button>
-            </div>
-            <p id="key-status" class="muted"></p>
-          </form>
           <form id="job">
             <div class="tabs" aria-label="Input type">
               <button
