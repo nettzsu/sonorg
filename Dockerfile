@@ -1,6 +1,18 @@
+FROM python:3.12-slim AS builder
+
+WORKDIR /app
+RUN python -m pip install --no-cache-dir uv==0.13.10
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project --no-cache
+
+COPY README.md ./
+COPY src ./src
+RUN uv sync --locked --no-dev --no-editable --no-cache
+
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     HF_HOME=/models
 
@@ -12,10 +24,8 @@ RUN apt-get update \
     && chown app:app /models
 
 WORKDIR /app
-COPY pyproject.toml README.md ./
-COPY src ./src
-RUN python -m pip install --no-cache-dir .
+COPY --from=builder /app/.venv /app/.venv
 
-USER app
+USER 10001
 EXPOSE 8000
 CMD ["sonorg", "serve", "--host", "0.0.0.0", "--port", "8000"]
