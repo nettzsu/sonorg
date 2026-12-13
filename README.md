@@ -1,6 +1,10 @@
 # sonorg
 
-Sound in, org out.
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Nix flake](https://img.shields.io/badge/nix-flake-white?logo=nixos&logoColor=white)](https://github.com/nettzsu/nix-ml-templates)
+[![License: MIT](https://img.shields.io/badge/license-MIT-red)](LICENSE)
+
+> Sound in, org out.
 
 sonorg is a self-hosted application that converts YouTube videos and local audio files into structured org-mode notes.
 
