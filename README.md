@@ -18,13 +18,14 @@ and a lightweight web interface within a reproducible development environment.
 
 ## Run with Nix
 
+On Linux (x86_64 or aarch64) with Nix flakes enabled, run sonorg directly from GitHub without cloning the repository:
+
 ```bash
-nix develop          # or: direnv allow
-cp .env.example .env # put GEMINI_API_KEY in .env; that call writes the notes
-sonorg serve
+nix run github:nettzsu/sonorg -- serve
 ```
 
-Open http://127.0.0.1:8000. `nix run . -- serve` does the same outside the shell.
+Open http://127.0.0.1:8000 on the same machine and save your [Gemini API key](https://aistudio.google.com/apikey).
+Sonorg stores it in `~/.config/sonorg/env` (or `$XDG_CONFIG_HOME/sonorg/env`) and reuses it across working directories.
 
 ## Run with Python
 
@@ -39,14 +40,9 @@ source .venv/bin/activate
 python -m pip install .
 ```
 
-Copy `.env.example` to `.env`, add your `GEMINI_API_KEY`, then start the app:
+Start the app with `sonorg serve` and paste your Gemini API key at http://127.0.0.1:8000.
+You can also set `GEMINI_API_KEY` in the environment. At startup, environment variables take precedence over the user config, followed by `.env` in the working directory.
 
-```bash
-cp .env.example .env
-sonorg serve
-```
-
-On Windows, copy `.env.example` to `.env` using File Explorer or PowerShell.
 Install FFmpeg separately and make sure `ffmpeg` and `ffprobe` are on `PATH` for yt-dlp post-processing.
 The Python dependencies include yt-dlp and its Deno runtime.
 
@@ -66,3 +62,14 @@ docker run --rm \
 Open <http://127.0.0.1:8000>. The image includes FFmpeg and the Python dependencies.
 The named volume keeps Whisper's downloaded model between container runs.
 The server has no authentication; keep the port bound to localhost unless you add access controls.
+
+## Development
+
+From the repository root, enter the Nix development shell and run the tests:
+
+```bash
+nix develop  # or: direnv allow
+pytest
+```
+
+Start the local server with `sonorg serve` inside the shell, or run `nix run . -- serve` from the repository root without entering the shell.
